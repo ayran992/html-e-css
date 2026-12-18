@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Web: HTML &amp; JavaScript — Aprenda Praticando por Níveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="track-html">
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- HEADER FIXO -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <div class="logo-badge" id="logo-badge">&lt;/&gt;</div>
+          <span>Guia Web: <span class="highlight" id="logo-subtitle">HTML5</span></span>
+        </a>
+
+        <!-- Seletor Desktop (HTML5 <-> JavaScript) -->
+        <div class="lang-switcher header-switcher-desktop" role="tablist" aria-label="Alternar trilha">
+          <button type="button" class="switch-btn active-html" data-switch="html" role="tab" aria-selected="true">&lt;/&gt; HTML5</button>
+          <button type="button" class="switch-btn" data-switch="js" role="tab" aria-selected="false">JS JavaScript</button>
+        </div>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#desafios">Desafios por Nível</a>
+          <a href="#laboratorio">Laboratório Livre</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar modo claro e escuro" title="Alternar tema">
+            <svg id="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+            <svg id="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletor Mobile -->
+      <div class="mobile-switcher-wrap">
+        <div class="lang-switcher" role="tablist" aria-label="Alternar trilha no celular">
+          <button type="button" class="switch-btn active-html" data-switch="html" role="tab" aria-selected="true">&lt;/&gt; HTML5</button>
+          <button type="button" class="switch-btn" data-switch="js" role="tab" aria-selected="false">JS JavaScript</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & DASHBOARD DE PROGRESSO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            <span id="hero-badge">Trilha Prática de HTML5</span>
+          </span>
+          <h1 id="hero-title">Aprenda <span class="grad">HTML5</span> na Prática, Nível por Nível</h1>
+          <p id="hero-desc">
+            Clique em qualquer tag abaixo, escreva o código pedido no desafio interativo e veja o resultado ao vivo para concluir cada etapa e evoluir do Iniciante ao Avançado.
+          </p>
+          <div class="hero-actions">
+            <a href="#desafios" class="btn btn-primary">Começar Desafios</a>
+            <a href="#laboratorio" class="btn btn-secondary">Abrir Laboratório Livre</a>
+          </div>
+        </div>
+
+        <!-- Painel de Progresso Geral + Por Nível -->
+        <div class="progress-dashboard">
+          <div class="progress-overall">
+            <span class="progress-overall-label" id="overall-label">Progresso Geral — HTML5</span>
+            <span class="progress-overall-stats" id="overall-stats">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overall-bar"></div>
+          </div>
+
+          <div class="level-bars-grid">
+            <div class="level-bar-card">
+              <div class="level-bar-meta">
+                <span><span class="lvl-dot" style="background:var(--lvl1)"></span>Nível 1: Iniciante</span>
+                <span id="lvl1-stats">0/0</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill lvl1" id="lvl1-bar"></div></div>
+            </div>
+            <div class="level-bar-card">
+              <div class="level-bar-meta">
+                <span><span class="lvl-dot" style="background:var(--lvl2)"></span>Nível 2: Intermediário</span>
+                <span id="lvl2-stats">0/0</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill lvl2" id="lvl2-bar"></div></div>
+            </div>
+            <div class="level-bar-card">
+              <div class="level-bar-meta">
+                <span><span class="lvl-dot" style="background:var(--lvl3)"></span>Nível 3: Avançado</span>
+                <span id="lvl3-stats">0/0</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill lvl3" id="lvl3-bar"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: DESAFIOS SEPARADOS POR NÍVEL -->
+    <section id="desafios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Aprendizado Ativo</span>
+            <h2 class="section-title" id="challenges-title">Desafios de Tags HTML5 por Nível</h2>
+            <p class="section-desc">Para concluir um item, clique em <strong>Praticar Agora</strong> e digite o código solicitado corretamente.</p>
+          </div>
+        </div>
+
+        <!-- Busca e Filtros -->
+        <div class="filter-panel">
+          <div class="search-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="search-input" type="text" class="search-input" placeholder="Buscar por tag, conceito ou função...">
+          </div>
+          <div class="filter-row">
+            <div class="pill-group" id="level-filters">
+              <span class="pill-label">Nível:</span>
+              <button type="button" class="filter-pill active" data-level="all">Todos</button>
+              <button type="button" class="filter-pill" data-level="1">Nível 1</button>
+              <button type="button" class="filter-pill" data-level="2">Nível 2</button>
+              <button type="button" class="filter-pill" data-level="3">Nível 3</button>
+            </div>
+            <div class="pill-group" id="status-filters">
+              <span class="pill-label">Status:</span>
+              <button type="button" class="filter-pill active" data-status="all">Todos</button>
+              <button type="button" class="filter-pill" data-status="pending">Pendentes</button>
+              <button type="button" class="filter-pill" data-status="done">Concluídos</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conteúdo dos 3 Níveis renderizado via JS -->
+        <div id="levels-container"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: LABORATÓRIO LIVRE (PLAYGROUND) -->
+    <section id="laboratorio" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Espaço Aberto</span>
+            <h2 class="section-title" id="lab-title">Laboratório Livre HTML5</h2>
+            <p class="section-desc" id="lab-desc">Teste qualquer combinação de tags livremente e veja o resultado em tempo real.</p>
+          </div>
+          <div class="lab-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="free-run-btn">Executar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="free-reset-btn">Restaurar Exemplo</button>
+            <button type="button" class="btn btn-danger btn-sm" id="free-clear-btn">Limpar</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-pane">
+            <div class="lab-bar">
+              <span id="free-filename">sandbox.html</span>
+              <span style="color:#4ade80;">● Ctrl + Enter</span>
+            </div>
+            <textarea id="free-editor" class="code-editor" spellcheck="false" aria-label="Editor do laboratório livre"></textarea>
+          </div>
+          <div class="lab-pane" id="free-output-pane">
+            <div class="lab-bar light-bar" id="free-output-bar">
+              <span>Pré-visualização do Navegador</span>
+              <button type="button" class="link-btn" id="free-clear-console" style="display:none; color:#94a3b8;">Limpar console</button>
+            </div>
+            <iframe id="free-iframe" class="lab-iframe" title="Pré-visualização do Laboratório Livre" sandbox="allow-scripts"></iframe>
+            <div id="free-console" class="console-output" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>Guia Web: HTML5 &amp; JavaScript</strong>
+      <span>Progresso salvo automaticamente no seu navegador (localStorage).</span>
+    </div>
+  </footer>
+
+  <!-- MODAL INTERATIVO DE DESAFIO -->
+  <div id="challenge-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-title" id="modal-title"></span>
+          <span class="level-badge l1" id="modal-level-badge"></span>
+          <span class="status-badge pending" id="modal-status-badge"></span>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Fechar modal">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-explain" id="modal-explain"></p>
+        <div class="modal-task-box">
+          <h4>Desafio Prático</h4>
+          <p id="modal-task"></p>
+        </div>
+
+        <!-- 1. O que escrever (Passo a Passo) + Anatomia Alvo -->
+        <div class="guide-grid">
+          <div class="guide-box">
+            <div class="guide-box-head">
+              <span class="guide-box-title">O que escrever (Passo a Passo)</span>
+              <span style="font-size:0.72rem; color:var(--text-soft);">Clique para inserir</span>
+            </div>
+            <div id="modal-guide-chips" class="guide-chips"></div>
+          </div>
+
+          <div class="guide-box">
+            <div class="guide-box-head">
+              <span class="guide-box-title">Anatomia Alvo</span>
+              <span id="anatomy-progress" style="font-size:0.72rem; font-weight:700; color:var(--accent-text);">0/0</span>
+            </div>
+            <div id="modal-anatomy-legend" class="anatomy-legend"></div>
+          </div>
+        </div>
+
+        <!-- Workspace: Editor com Código Fantasma + Preview/Console -->
+        <div class="modal-workspace">
+          <div class="workspace-pane">
+            <div class="lab-bar">
+              <span id="modal-editor-label">desafio.html</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button type="button" id="btn-toggle-ghost" class="ghost-toggle-btn" title="Ocultar ou mostrar o código fantasma">Ocultar guia</button>
+              </div>
+            </div>
+            <div class="editor-ghost-wrap">
+              <pre id="modalGhost" class="editor-ghost-layer" aria-hidden="true"></pre>
+              <textarea id="modal-editor" class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder=""></textarea>
+            </div>
+          </div>
+          <div class="workspace-pane">
+            <div class="lab-bar light-bar" id="modal-output-bar">
+              <span>Preview ao Vivo</span>
+            </div>
+            <iframe id="modal-iframe" class="lab-iframe" title="Preview do desafio HTML" sandbox="allow-scripts"></iframe>
+            <div id="modal-console" class="console-output" style="display:none;">
+              <div class="console-empty">// O resultado do console aparecerá aqui ao verificar...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Raio-X do Código em Tempo Real -->
+        <div class="xray-panel" aria-live="polite">
+          <div class="xray-header">
+            <div class="xray-title-wrap">
+              <span class="xray-badge">Raio-X do Código</span>
+              <span style="font-size:0.84rem; font-weight:700;">O que significa o que você digitou</span>
+            </div>
+            <span id="xray-token-count" style="font-size:0.74rem; color:var(--text-soft); font-weight:600;">0 partes detectadas</span>
+          </div>
+          <div id="modal-xray-logic" class="xray-logic"></div>
+          <div id="modal-xray-warnings" class="xray-warnings"></div>
+          <div id="modal-xray-tokens" class="xray-tokens"></div>
+        </div>
+
+        <div id="modal-hint-box" class="hint-box"></div>
+        <div id="modal-feedback" class="feedback-box"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-show-hint">Ver Dica</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-show-solution">Mostrar Solução</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset-challenge">Resetar</button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-verify-code">Verificar Código</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+
+ 
+</body>
+</html>
